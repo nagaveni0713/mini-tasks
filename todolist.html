@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#89f7fe 0%, #66a6ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .todo-container {
+      background: #ffffff;
+      padding: 22px;
+      width: 340px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(18,38,63,0.12);
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 12px 0;
+      color: #102a43;
+      letter-spacing: .4px;
+    }
+
+    input {
+      width: 68%;
+      padding: 9px;
+      border: 1px solid rgba(16,42,67,0.08);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(2,6,23,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+      margin-left: 8px;
+    }
+
+    .btn.add {
+      background: linear-gradient(180deg,#7c4dff,#5e35b1);
+    }
+
+    .btn.add:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(92,46,204,0.18); }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #f7fbff;
+      margin: 10px 0;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(16,42,67,0.04);
+      color: #073b4c;
+    }
+
+    .delete-btn {
+      background: linear-gradient(180deg,#ff8a65,#ff7043);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <div class="todo-container">
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button class="btn add" onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let task = input.value.trim();
+
+      if (task === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerHTML = `
+        ${task}
+        <button class="delete-btn" onclick="this.parentElement.remove()">X</button>
+      `;
+
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
